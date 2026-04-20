@@ -1,0 +1,52 @@
+
+
+## The Prompt
+
+**Subject:** Create a browser-based "Nutrition Quest" pronunciation obstacle game for students.
+
+### GAME CONCEPT
+The game is a side-scrolling adventure where a character named **Zoe** moves through a world of food-themed obstacles. When Zoe reaches an obstacle, a specific "Voice-Key" sentence appears. The player must read the sentence aloud to trigger a nutritional "superpower" that clears the path.
+
+### LEVELS & CONTENT
+Store the following level data in an array of objects:
+
+| Level | Visual Obstacle | The Voice-Key (Target Sentence) | Reward / Result |
+| :--- | :--- | :--- | :--- |
+| **1** | A giant, sleepy Soda Monster | "I choose the Sweet Potato for long-lasting energy!" | Monster shrinks; Zoe gets a speed boost. |
+| **2** | A broken bridge | "Grilled Salmon builds my strong muscles!" | Bridge of salmon-colored planks repairs itself. |
+| **3** | A pitch-black tunnel | "Avocados have healthy fats for glowing skin!" | Screen brightens; Avocado acts as a torch. |
+| **4** | **Boss:** The Salt King (Instant Noodles) | "I avoid the Salty Trap! I drink water and eat fresh food!" | Salt King melts; Zoe reaches the Healthy Cafe. |
+
+### GAME STRUCTURE & LOGIC
+* **Progress Tracking:** Use a `currentLevel` variable. Show "Level X / 4".
+* **Manual Progression:** After a correct pronunciation, a **"Next Level"** button must appear. The game must **not** advance automatically; it waits for the user's click.
+* **Success State:** When correct, play the "Reward" animation (e.g., bridge appearing) and show the "Next Level" button.
+* **Failure State:** If incorrect, Zoe bumps into the obstacle/shakes, and the player must click "Retry."
+
+### SPEECH RECOGNITION (Web Speech API)
+* **Pronunciation Tolerance:** Set similarity threshold to **80–90%**. Do not require 100% perfect matching to account for accents, but ensure key nutritional words (Salmon, Avocados, Energy) are detected.
+* **Microphone System:** Push-To-Talk.
+    * Press and hold (or click to start/stop) the mic icon.
+    * Use `noiseSuppression`, `echoCancellation`, and `autoGainControl`.
+* **Handling:** If speech is under 1.5 seconds, display: *"Please speak the full sentence clearly!"*
+
+### SCORING & PROGRESS
+* **Score:** +25 points per level (Total 100).
+* **Progress Bar:** A horizontal bar at the top showing Zoe’s position relative to the "Healthy Cafe" finish line.
+
+### VISUAL & AUDIO DESIGN
+* **Style:** Vibrant, cartoonish, and "food-positive" aesthetic.
+* **Animations:** * Zoe walking/running.
+    * Specific level rewards (The Avocado "Flashlight" effect is a circle gradient overlay).
+    * A "Victory Dance" at the Healthy Cafe.
+* **Sound Effects:** * "Ding/Chime" for correct speech.
+    * "Boing/Thud" for incorrect speech.
+    * Upbeat background music (looping).
+
+### TECHNICAL REQUIREMENTS
+* **Single File:** Provide everything in **ONE** complete HTML file (HTML5, CSS3, Vanilla JavaScript).
+* **Mobile Responsive:** Must work on touchscreen devices (large buttons).
+* **Clean UI:** High-contrast text for the "Voice-Key" sentences so they are easy to read.
+
+---
+
